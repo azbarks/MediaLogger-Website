@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Logger</title>
+<meta name="description" content="Never lose your place in a TV series again. Media Logger downloads every season and episode, lets you check off what you've watched, and always shows what's up next — plus movies you've seen and podcasts you've heard.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── Hero ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 0 72px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--ember-pale);
+  color: var(--ember);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--ember);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  max-width: 46ch;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-soon {
+  background: var(--ember-pale);
+  color: var(--ember);
+  border: 1.5px solid var(--ember);
+  cursor: default;
+}
+.btn-soon:hover { transform: none; box-shadow: none; }
+
+.hero-phone {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-frame {
+  width: 240px;
+  background: var(--nav-bg);
+  border-radius: 38px;
+  border: 6px solid rgba(255,255,255,.12);
+  box-shadow: 0 30px 80px rgba(2,17,71,.32), 0 0 0 1px rgba(255,255,255,.04);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  width: 80px;
+  height: 26px;
+  background: var(--nav-bg);
+  border-radius: 0 0 16px 16px;
+  align-self: center;
+  margin-top: -1px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* The mock screen is always light, like the app in light mode. */
+.phone-screen {
+  flex: 1;
+  background: #F2F2F7;
+  padding: 14px 12px 18px;
+  overflow: hidden;
+}
+
+.mock-title {
+  font-family: system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.mock-list {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  overflow: hidden;
+}
+
+.mock-row {
+  display: flex;
+  gap: 9px;
+  padding: 9px 10px;
+  border-bottom: 1px solid #ECECEF;
+  align-items: center;
+}
+.mock-row:last-child { border-bottom: none; }
+
+.mock-thumb {
+  width: 34px; height: 34px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.thumb-a { background: linear-gradient(135deg, #7A3A1A, #C4672A); }
+.thumb-b { background: linear-gradient(135deg, #B07A2A, #E8B860); }
+.thumb-c { background: linear-gradient(135deg, #4A2412, #8E4A22); }
+
+.mock-body { flex: 1; min-width: 0; }
+.mock-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mock-meat {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-pill {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+.pill-reading  { background: #FDEBD9; color: #E07B1F; }
+.pill-finished { background: #DDF2E3; color: #2E9E4F; }
+.pill-shelf    { background: #EFE3F8; color: #9B59D0; }
+.mock-stars {
+  font-size: 9px;
+  color: #F5B400;
+  letter-spacing: -.5px;
+  white-space: nowrap;
+}
+.mock-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: #8A5A2B;
+  white-space: nowrap;
+}
+.mock-icon {
+  width: 22px;
+  flex-shrink: 0;
+  font-size: 15px;
+  text-align: center;
+  align-self: flex-start;
+  padding-top: 1px;
+}
+.mock-seg {
+  display: flex;
+  background: #E3E3E8;
+  border-radius: 7px;
+  padding: 2px;
+  margin-bottom: 8px;
+}
+.mock-seg span {
+  flex: 1;
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #333;
+  padding: 3px 0;
+  border-radius: 5px;
+}
+.mock-seg .on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.mock-sub {
+  font-size: 10.5px;
+  color: #8A8A90;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-meta {
+  font-size: 9.5px;
+  color: #8A8A90;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Trust bar ── */
+.trust-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.trust-icon { font-size: 1.2rem; }
+
+/* ── Features ── */
+.features { padding: 80px 0 0; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+.icon-ember { background: var(--ember-pale); }
+.icon-flame { background: var(--flame-light); }
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+.feature-card p {
+  font-size: .92rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* ── How it works ── */
+.how {
+  padding: 80px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.how-steps { display: flex; flex-direction: column; gap: 28px; }
+.step {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--ember);
+  color: white;
+  font-weight: 700;
+  font-size: .9rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body h4 { font-size: 1rem; margin-bottom: 4px; }
+.step-body p  { font-size: .9rem; color: var(--ink-muted); max-width: 38ch; }
+
+.how-visual {
+  background: var(--char-deep);
+  border-radius: 16px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.how-visual img {
+  width: 220px;
+  height: 220px;
+  border-radius: 48px;
+  box-shadow: 0 20px 60px rgba(2,17,71,.30);
+}
+
+/* ── iCloud band ── */
+.icloud-band {
+  margin-top: 80px;
+  background: var(--char-deep);
+  border-radius: 16px;
+  padding: 48px 52px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.icloud-band h2 {
+  color: white;
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+.icloud-band p {
+  color: #B9C2E0;
+  font-size: .95rem;
+}
+.icloud-band .btn-primary { white-space: nowrap; }
+
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 56px; }
+  .hero-phone { display: none; }
+  .how { grid-template-columns: 1fr; }
+  .how-visual { display: none; }
+  .icloud-band { padding: 32px 24px; }
+}
+
+/* ── Media Logger mock additions ── */
+.mock-section { font-family: system-ui, sans-serif; font-size: 10px; font-weight: 600; color: #8A8A90; margin: 4px 4px 5px; }
+.mock-poster {
+  width: 30px; height: 44px; border-radius: 5px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 15px;
+}
+.poster-a { background: linear-gradient(160deg, #3A2A1E, #8C5A2E); }
+.poster-b { background: linear-gradient(160deg, #1F3A93, #5B7BD5); }
+.poster-c { background: linear-gradient(160deg, #6B7F3A, #C9B26A); }
+.poster-d { background: linear-gradient(160deg, #0B5E57, #02C996); width: 34px; height: 34px; }
+.mock-next { font-size: 10.5px; color: #8A8A90; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-next b { color: #111; }
+.mock-check {
+  width: 20px; height: 20px; border-radius: 50%; border: 1.6px solid #1B2F80;
+  flex-shrink: 0; display: grid; place-items: center; color: #1B2F80; font-size: 11px; font-weight: 700;
+}
+.mock-list + .mock-section { margin-top: 10px; }
+.mock-tabbar {
+  margin-top: 12px; display: flex; justify-content: space-around; background: #fff; border-radius: 16px;
+  padding: 6px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-family: system-ui, sans-serif; font-size: 8.5px; color: #333;
+}
+.mock-tabbar span { text-align: center; }
+.mock-tabbar .on { color: #1B2F80; font-weight: 700; }
+.mock-tabbar i { display: block; font-style: normal; font-size: 13px; }
+
+.limit-note {
+  margin-top: 56px;
+  background: var(--flame-light);
+  border-left: 3px solid var(--flame);
+  border-radius: 0 12px 12px 0;
+  padding: 22px 26px;
+}
+.limit-note h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.limit-note p { color: var(--ink-muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/icon.png" alt="" class="nav-logo-icon">
+      Media Logger
+    </a>
+    <ul class="nav-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="#download" class="nav-cta">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<div class="page-content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-tag">
+        <span>📺</span> TV · Movies · Podcasts
+      </div>
+      <h1>Always know <em>which episode is next</em></h1>
+      <p class="hero-sub">Media Logger keeps your place in every TV series you're watching — season by season, episode by episode — and remembers the movies you've seen and the podcasts you've heard. Check it off when you watch it; it tells you what's up next.</p>
+      <div class="hero-actions" id="download">
+        <span class="btn btn-soon">Coming soon to the App Store</span>
+        <a href="help.html" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero-phone" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="mock-title">Watching</div>
+          <div class="mock-section">IN PROGRESS</div>
+          <div class="mock-list">
+            <div class="mock-row">
+              <div class="mock-poster poster-a">📺</div>
+              <div class="mock-body">
+                <div class="mock-meat">Only Murders in the Building</div>
+                <div class="mock-sub">Hulu · 14/54</div>
+                <div class="mock-next">Up next: <b>S2 E5</b></div>
+              </div>
+              <div class="mock-check">✓</div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-poster poster-b">📺</div>
+              <div class="mock-body">
+                <div class="mock-meat">The Great British Bake Off</div>
+                <div class="mock-sub">Netflix · 4/164</div>
+                <div class="mock-next">Up next: <b>S1 E5</b></div>
+              </div>
+              <div class="mock-check">✓</div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-poster poster-d">🎙</div>
+              <div class="mock-body">
+                <div class="mock-meat">Stuff You Should Know</div>
+                <div class="mock-sub">Podcast · 3/2945</div>
+                <div class="mock-next">Up next: <b>Newest</b></div>
+              </div>
+              <div class="mock-check">✓</div>
+            </div>
+          </div>
+          <div class="mock-section">WANT TO WATCH</div>
+          <div class="mock-list">
+            <div class="mock-row">
+              <div class="mock-poster poster-c">🎬</div>
+              <div class="mock-body">
+                <div class="mock-meat">Top Gun: Maverick</div>
+                <div class="mock-sub">Movie · 2022</div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-tabbar"><span class="on"><i>▶︎</i>Watching</span><span><i>▤</i>Library</span><span><i>ⓘ</i>About</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-icon">☁️</span> No account to create — uses your Apple ID</div>
+    <div class="trust-item"><span class="trust-icon">🔒</span> Your log stays in your own iCloud account</div>
+    <div class="trust-item"><span class="trust-icon">🚫</span> No ads. No subscriptions. No tracking.</div>
+    <div class="trust-item"><span class="trust-icon">🍎</span> iPhone · iOS 17 or later</div>
+  </div>
+
+  <!-- Features -->
+  <section class="features">
+    <p class="eyebrow">What's inside</p>
+    <h2 class="section-title">Your place in every show, in one list</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon icon-ember">📺</div>
+        <h3>Every season, every episode</h3>
+        <p>Search for a show and Media Logger downloads its complete episode list — every season, with titles, air dates, and run times. Specials are slotted in where they aired.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-flame">✅</div>
+        <h3>Check it off</h3>
+        <p>Tap the circle when you've watched an episode and it's stamped with today's date — change it any time. Catching up? Swipe and choose <strong>Watched Up to Here</strong>, or mark a whole season at once.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-ember">⏭</div>
+        <h3>Up next</h3>
+        <p>Every show tells you exactly where you left off — <em>Up next: S2 E5</em> — and the Watching tab lists them all, with a one-tap check for the next episode.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-flame">🔄</div>
+        <h3>New episodes find you</h3>
+        <p>Pull down to refresh and new episodes and seasons are added — without touching anything you've already checked off. Shows you're watching refresh on their own, too.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-ember">🎬</div>
+        <h3>Movies</h3>
+        <p>Log the movies you've seen with the date you watched them. Watch it again and it keeps count — <em>last watched</em> and how many times. Rate it, too.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-flame">🎙</div>
+        <h3>Podcasts</h3>
+        <p>Find a podcast, and its whole episode list comes in from the show's own feed. Check off what you've heard; it starts you at the newest episode.</p>
+      </div>
+    </div>
+
+    <div class="limit-note">
+      <h3>Works alongside the apps you watch in</h3>
+      <p>Media Logger doesn't play anything, and it can't see your history in Fandango at Home, Angel Studios, Netflix or any other service — they don't share it. That's the point: it's the one place that remembers where you are in everything, no matter where you watch it.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Add a show, catch up once, then just keep going</h2>
+      <div class="how-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Search for what you're watching</h4>
+            <p>A TV show, a movie, or a podcast. Note where you watch it — Fandango at Home, Angel Studios — if you like.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Catch up in one swipe</h4>
+            <p>Already halfway through? Swipe right on the last episode you saw and choose <strong>Up to Here</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Watch, check, repeat</h4>
+            <p>After each episode, tap the check on the Watching tab. Next time, it's right there: <em>Up next</em>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual" aria-hidden="true"><img src="images/icon.png" alt=""></div>
+  </section>
+
+  <!-- iCloud band -->
+  <div class="icloud-band">
+    <div>
+      <h2>Your log, on every iPhone you use</h2>
+      <p>Media Logger keeps everything safe in iCloud. No account to create — just the Apple ID you already use. And a one-file backup is a tap away on the About tab.</p>
+    </div>
+    <a href="help.html" class="btn btn-primary">Read the Help</a>
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 Media Logger · Built by Bruce Barclay</span>
+    <ul class="footer-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="https://azbarclay.com/">Other Apps from the Developer</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

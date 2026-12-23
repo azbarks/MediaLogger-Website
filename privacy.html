@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Media Logger</title>
+<meta name="description" content="Media Logger collects no personal data. Your log stays on your device and in your own iCloud account. To find shows, movies, and podcasts it searches public databases — only the words you search for are sent.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.policy-hero {
+  padding: 60px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 52px;
+  max-width: 700px;
+}
+.policy-hero h1 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-top: .3em; }
+.policy-hero p  { font-size: 1rem; color: var(--ink-muted); margin-top: .7em; }
+
+.policy-body { max-width: 700px; }
+.policy-body h2 {
+  font-size: 1.3rem;
+  margin: 40px 0 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.policy-body h2:first-child { border-top: none; margin-top: 0; }
+.policy-body p, .policy-body li {
+  font-size: .97rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.policy-body ul {
+  margin: 10px 0 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.highlight-box {
+  background: var(--ember-pale);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 40px;
+}
+.highlight-box p {
+  font-size: 1.05rem;
+  color: var(--ember);
+  font-weight: 600;
+  max-width: none;
+}
+.highlight-box span { font-weight: 400; color: var(--ink-muted); display: block; margin-top: 6px; font-size: .95rem; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/icon.png" alt="" class="nav-logo-icon">
+      Media Logger
+    </a>
+    <ul class="nav-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="index.html#download" class="nav-cta">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<div class="page-content">
+
+  <div class="policy-hero">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p>Effective date: December 17, 2026 &nbsp;·&nbsp; App version 1.0</p>
+  </div>
+
+  <div class="policy-body">
+
+    <div class="highlight-box">
+      <p>Media Logger collects no personal data and sends none to us.</p>
+      <span>Your log stays on your device and in your own iCloud account. We have no servers, no analytics, and no way to access your information. To find shows, movies, and podcasts — and to fetch their episode lists — the app asks free public databases, sending only what's needed for the lookup (for example, the words you typed in search).</span>
+    </div>
+
+    <h2>What data does the app store?</h2>
+    <p>Media Logger stores only what you add:</p>
+    <ul>
+      <li>The TV shows, movies, and podcasts in your log — their titles, years, artwork links, and episode lists</li>
+      <li>Which episodes you've checked off and the dates you watched or listened</li>
+      <li>Movie viewings and their dates, star ratings, where you watch, your notes, and whether something is archived</li>
+      <li>Your list of places you watch and listen (streaming services and apps), so it matches on all your devices</li>
+    </ul>
+    <p>This data is stored in two places only: locally on your device using Apple's SwiftData framework, and in your personal iCloud account if iCloud is enabled. Neither location is accessible to us.</p>
+
+    <h2>Looking up shows, movies, and podcasts</h2>
+    <p>Media Logger doesn't have its own database. When you search, add, or refresh something, it asks one of these free public services:</p>
+    <ul>
+      <li><strong>TV shows</strong> — <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVMaze</a> receives the words you search for, and later the show's TVMaze number when the episode list is downloaded or refreshed.</li>
+      <li><strong>Podcasts</strong> — the <a href="https://podcasts.apple.com/" target="_blank" rel="noopener">Apple Podcasts directory</a> receives the words you search for. The episode list is then read from the podcast's own public feed, on whatever server the podcast publisher uses.</li>
+      <li><strong>Movies</strong> — <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> receives the words you search for, and the movie's Wikipedia page name to get its poster. When you open a movie, <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (Wikipedia's public database) receives that page name to find the other films in its series.</li>
+      <li><strong>Artwork</strong> — posters and podcast covers are loaded from those same services' image servers.</li>
+    </ul>
+    <p>No account, name, device ID, location, or anything about what you've watched is sent. Like any website you visit, these services see your internet (IP) address when the app connects. Shows and podcasts you're currently watching are refreshed automatically about twice a day when you open the app, so new episodes appear without you asking.</p>
+    <p>Adding something by hand (<strong>Add Manually</strong>) makes no network request.</p>
+
+    <h2>Streaming services</h2>
+    <p>Media Logger does not connect to Fandango at Home, Angel Studios, Netflix, or any other streaming or podcast app, and can't see what you've watched there. Everything checked off in Media Logger is something you checked off yourself.</p>
+
+    <h2>Does the app collect analytics or crash reports?</h2>
+    <p>No. Media Logger contains no analytics SDK, no crash reporting service, and no telemetry of any kind. We receive no data about how you use the app.</p>
+
+    <h2>Does the app use advertising or tracking?</h2>
+    <p>No. There are no ads, no tracking, and no third-party SDKs. Apart from the public lookups above, the app makes no network requests to any server we operate or any third-party service.</p>
+
+    <h2>Permissions</h2>
+    <p>Media Logger asks for no permissions — no camera, location, contacts, photos, or notifications.</p>
+
+    <h2>iCloud sync</h2>
+    <p>If you have iCloud enabled on your device, your data syncs to Apple's iCloud servers under your own Apple ID. This sync is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. We have no access to your iCloud data.</p>
+
+    <h2>Backups</h2>
+    <p><strong>Export Backup</strong> creates a file with your log and hands it to the iOS share sheet. Where it goes — Files, Dropbox, an email to yourself — is entirely up to you. Media Logger never uploads it anywhere on its own. Importing reads only the file you pick.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Media Logger does not knowingly collect information from children under 13. The app contains no features directed at children.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If we make material changes to this policy, we will update the effective date above and note the change in the app's release notes.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy? <a href="support.html">Contact us</a> and we'll respond promptly.</p>
+
+  </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 Media Logger · Built by Bruce Barclay</span>
+    <ul class="footer-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="https://azbarclay.com/">Other Apps from the Developer</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

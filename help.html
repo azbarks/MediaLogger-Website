@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help — Media Logger</title>
+<meta name="description" content="How to use Media Logger — adding TV shows, movies, and podcasts, checking off episodes, Watched Up to Here, Up next, refreshing for new episodes, and backup.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.help-hero {
+  padding: 60px 0 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 56px;
+}
+.help-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-top: .3em; }
+.help-hero p  { font-size: 1.05rem; color: var(--ink-muted); margin-top: .7em; }
+
+.help-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Sidebar */
+.help-sidebar {
+  position: sticky;
+  top: 80px;
+}
+.help-sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.help-sidebar a {
+  color: var(--ink-muted);
+  font-size: .92rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  transition: background .12s, color .12s;
+}
+.help-sidebar a:hover,
+.help-sidebar a.active {
+  background: var(--ember-pale);
+  color: var(--ember);
+}
+.help-sidebar .section-group {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 16px 12px 4px;
+}
+
+/* Content */
+.help-section {
+  margin-bottom: 64px;
+  scroll-margin-top: 80px;
+}
+.help-section h2 {
+  font-size: 1.55rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 28px;
+}
+.help-section h2 .tab-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--ember-pale);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.flame-bg { background: var(--flame-light) !important; }
+
+.help-section h3 {
+  font-size: 1.08rem;
+  margin: 24px 0 8px;
+  color: var(--ink);
+}
+.help-section p {
+  font-size: .96rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.help-section ul, .help-section ol {
+  margin: 8px 0 8px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.help-section li {
+  font-size: .95rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+/* Q&A */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.faq-item summary {
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: .97rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  user-select: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; font-size: 1.2rem; color: var(--ember); transition: transform .2s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item[open] summary { border-bottom: 1px solid var(--border); }
+.faq-body {
+  padding: 16px 20px;
+  font-size: .93rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  background: var(--ground);
+}
+.faq-body p + p { margin-top: .7em; }
+
+/* Tip box */
+.tip {
+  background: var(--ember-pale);
+  border-left: 3px solid var(--ember);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: .93rem;
+  color: var(--ink);
+}
+.tip strong { color: var(--ember); }
+
+/* Status pills */
+.actions-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 14px 0;
+}
+.action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: .85rem;
+  font-weight: 600;
+  border: 1.5px solid;
+}
+/* Same colors as the app's status pills */
+.pill-orange { border-color: #E07B1F; color: #E07B1F; background: rgba(224,123,31,.10); }
+.pill-navy   { border-color: var(--ember); color: var(--ember); background: var(--ember-pale); }
+.pill-mint   { border-color: var(--flame); color: var(--flame); background: var(--flame-light); }
+.pill-gray   { border-color: #8A8A90; color: #8A8A90; background: rgba(138,138,144,.10); }
+.arrow { color: var(--ink-muted); font-weight: 700; }
+
+/* Field table */
+.field-table {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  font-size: .9rem;
+  margin: 16px 0 18px;
+}
+.field-table th {
+  background: var(--ember-pale);
+  color: var(--ember);
+  font-weight: 700;
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 2px solid var(--border);
+}
+.field-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  vertical-align: top;
+}
+.field-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.field-table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 700px) {
+  .help-layout { grid-template-columns: 1fr; }
+  .help-sidebar { display: none; }
+  .field-table td:first-child { white-space: normal; }
+}
+
+code { font-size: .88em; background: var(--ember-pale); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/icon.png" alt="" class="nav-logo-icon">
+      Media Logger
+    </a>
+    <ul class="nav-links">
+      <li><a href="help.html" aria-current="page">Help</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="index.html#download" class="nav-cta">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<div class="page-content">
+
+  <div class="help-hero">
+    <p class="eyebrow">Documentation</p>
+    <h1>How to use Media Logger</h1>
+    <p>The three tabs, adding a show, movie, or podcast, checking off episodes and catching up, Up next, refreshing for new episodes, and backing everything up.</p>
+  </div>
+
+  <div class="help-layout">
+
+    <aside class="help-sidebar">
+      <nav aria-label="Help sections">
+        <div class="section-group">Start Here</div>
+        <a href="#getting-started">🚀 Getting Started</a>
+        <a href="#what-it-does">💡 What it can (and can't) do</a>
+        <a href="#statuses">🔖 The four statuses</a>
+        <div class="section-group">Tabs</div>
+        <a href="#watching">▶️ Watching</a>
+        <a href="#library">🗂 Library</a>
+        <a href="#about">ℹ️ About</a>
+        <div class="section-group">TV shows</div>
+        <a href="#adding">➕ Adding something</a>
+        <a href="#show-page">📺 A show's page</a>
+        <a href="#checking-off">✅ Checking off episodes</a>
+        <a href="#up-next">⏭ Up next</a>
+        <a href="#refresh">🔄 New episodes</a>
+        <a href="#watch-again">🔁 Watch It Again</a>
+        <div class="section-group">Movies &amp; podcasts</div>
+        <a href="#movies">🎬 Movies</a>
+        <a href="#podcasts">🎙 Podcasts</a>
+        <a href="#manual">✏️ Adding by hand</a>
+        <div class="section-group">Your data</div>
+        <a href="#archive">🗄 Archive &amp; delete</a>
+        <a href="#backup">💾 Backup &amp; Restore</a>
+        <a href="#faq">❓ FAQ</a>
+      </nav>
+    </aside>
+
+    <div class="help-content">
+
+      <section class="help-section" id="getting-started">
+        <h2><span class="tab-icon">🚀</span> Getting Started</h2>
+        <p>Media Logger keeps your place in the TV series you're watching, and keeps a record of the movies you've seen and the podcasts you've listened to. The first time you open it you'll see a few sample shows, movies, and a podcast so you can look around.</p>
+
+        <h3>Your first few minutes in the app</h3>
+        <ol>
+          <li>When you're ready to start your own log, go to <strong>About → Delete Everything</strong> to clear out the samples.</li>
+          <li>Tap <strong>+</strong>, keep <strong>TV</strong> selected, and search for a show you're watching. Tap it, add where you watch it if you like (say, <em>Fandango at Home</em>), and tap <strong>Add</strong>. Every season and episode downloads.</li>
+          <li>Already partway through? Find the last episode you watched, swipe it to the right, and tap <strong>Up to Here</strong>. Everything before it is checked off.</li>
+          <li>From now on, after each episode, tap the check mark next to the show on the <strong>Watching</strong> tab.</li>
+        </ol>
+        <div class="tip"><strong>Tip:</strong> the show's page always says <em>Up next: S2 E5</em> at the top — that's the episode to put on next.</div>
+      </section>
+
+      <section class="help-section" id="what-it-does">
+        <h2><span class="tab-icon flame-bg">💡</span> What it can (and can't) do</h2>
+        <p>Media Logger is a log, not a player. It doesn't play anything, and it can't see what you've watched in Fandango at Home, Angel Studios, Netflix, or any other app — those services don't share your history with other apps.</p>
+        <p>What it does do is download each show's <em>public</em> episode list, so you never have to type episodes in. You check off what you've seen, and it keeps track from there — no matter which service you watched it on.</p>
+      </section>
+
+      <section class="help-section" id="statuses">
+        <h2><span class="tab-icon">🔖</span> The four statuses</h2>
+        <p>Everything in your log has a status. Change it from the colored label under the title on its page.</p>
+        <div class="actions-row">
+          <span class="action-pill pill-orange">Want to Watch</span>
+          <span class="action-pill pill-navy">Watching</span>
+          <span class="action-pill pill-mint">Finished</span>
+          <span class="action-pill pill-gray">Stopped</span>
+        </div>
+        <ul>
+          <li><strong>Want to Watch</strong> — on your list for later. It moves to Watching by itself the first time you check off an episode.</li>
+          <li><strong>Watching</strong> — in progress. These shows appear on the Watching tab with their next episode.</li>
+          <li><strong>Finished</strong> — you're done. It's just a label: your check marks and dates stay as they are. For a movie this reads <em>Watched</em>.</li>
+          <li><strong>Stopped</strong> — you've set it aside.</li>
+        </ul>
+        <p>For podcasts the wording changes to <em>Want to Listen</em> and <em>Listening</em>.</p>
+      </section>
+
+      <section class="help-section" id="watching">
+        <h2><span class="tab-icon flame-bg">▶️</span> Watching</h2>
+        <p>The home tab. <strong>In Progress</strong> lists every show and podcast you're watching, most recently watched first, each with its <em>Up next</em> episode. Below that is your <strong>Want to Watch</strong> list.</p>
+        <ul>
+          <li>Tap the <strong>check mark</strong> on the right of a row to mark its Up next episode watched today — without opening the show.</li>
+          <li>Tap a row to open the show.</li>
+          <li>Pull down, or tap the circular arrow at the top left, to check every show in progress for new episodes.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="library">
+        <h2><span class="tab-icon">🗂</span> Library</h2>
+        <p>Everything in your log, grouped by status. Use <strong>All / TV / Movies / Podcasts</strong> at the top to narrow it, or search by title, network, where you watch it, or your notes.</p>
+        <ul>
+          <li>Swipe a row left to <strong>Archive</strong> or <strong>Delete</strong> it.</li>
+          <li>The <strong>•••</strong> menu at the top left has <strong>Refresh All Episode Lists</strong> and <strong>Show Archived</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="about">
+        <h2><span class="tab-icon flame-bg">ℹ️</span> About</h2>
+        <p>Backup and restore, a count of what's in your log, <strong>Refresh All Episode Lists</strong>, <strong>Delete Everything</strong>, where the show information comes from, and the app's version and build number.</p>
+      </section>
+
+      <section class="help-section" id="adding">
+        <h2><span class="tab-icon">➕</span> Adding something</h2>
+        <ol>
+          <li>Tap <strong>+</strong> on the Watching or Library tab.</li>
+          <li>Choose <strong>TV</strong>, <strong>Movies</strong>, or <strong>Podcasts</strong> and type a name. Tap <strong>Search</strong> on the keyboard.</li>
+          <li>Tap the right result. Shows already in your log say <strong>In Log</strong> — tapping one just opens it.</li>
+          <li>Pick a status, optionally choose <strong>Where I watch</strong>, and tap <strong>Add</strong>. For a movie you can also set the date you watched it.</li>
+        </ol>
+        <h3>Where I watch</h3>
+        <p>Tap <strong>Where I watch</strong> to pick from a list — Fandango at Home, Angel Studios, Netflix, Prime Video, DVD / Blu-ray, Movie Theater and more (podcasts get Apple Podcasts, Spotify, and other podcast apps). It's optional, and you can change it later with <strong>Edit Details</strong>.</p>
+        <ul>
+          <li><strong>Add a Source</strong> at the bottom of the list adds your own, like Tubi or a library card.</li>
+          <li>Swipe a source left to delete one you never use. Anything already set to it keeps it.</li>
+          <li><strong>Restore Deleted Defaults</strong> brings back the built-in ones you deleted.</li>
+          <li>With iCloud on, your list is the same on every iPhone and iPad you use.</li>
+        </ul>
+        <div class="tip"><strong>Lots of shows with the same name?</strong> The year and network under each result tell them apart — <em>2005 · FOX · Ended</em>.</div>
+      </section>
+
+      <section class="help-section" id="show-page">
+        <h2><span class="tab-icon flame-bg">📺</span> A show's page</h2>
+        <p>At the top: the poster, years, network, whether the show is still running, and its status. Under that, the <strong>Up next</strong> card with a <strong>Mark Watched</strong> button and a progress bar (<em>27 of 46 watched</em>).</p>
+        <div class="tip"><strong>When did I last finish a season?</strong> You don't need to open the show: every row in Watching and Library has a last line — <em>Finished Season 2 · Nov 3, 2026</em> for TV, <em>Last listened …</em> for podcasts, <em>Last watched …</em> for movies.</div>
+        <p>Below are the seasons. Each season header shows how many you've watched (<em>5/8</em>), or a check mark and the date you finished it (<em>✓ Oct 28, 2026</em>) — tap it to open or close the season. The season you're in opens by itself.</p>
+        <p><strong>Specials</strong> (Christmas episodes, behind-the-scenes, reunion shows) are marked in orange and placed where they aired. You can check them off, but they don't count toward Up next or your progress.</p>
+        <p>The <strong>•••</strong> menu at the top right has Refresh, Edit Details, Mark All Watched or Unwatched, Archive, and Delete.</p>
+      </section>
+
+      <section class="help-section" id="checking-off">
+        <h2><span class="tab-icon">✅</span> Checking off episodes</h2>
+        <ul>
+          <li><strong>Tap the circle</strong> next to an episode — it's checked off with today's date. Tap again to un-check it.</li>
+          <li><strong>Tap the episode's title</strong> to change the date you watched it, turn the date off if you don't remember, or read what the episode is about.</li>
+          <li><strong>Swipe an episode to the right → Up to Here</strong> (or press and hold it) to check off that episode and everything before it.</li>
+          <li><strong>Season header → •••</strong> marks a whole season watched or unwatched.</li>
+        </ul>
+        <p>When you check off several at once, you choose <strong>Watched Today</strong> or <strong>Watched — Date Unknown</strong>. Episodes you'd already checked keep their dates.</p>
+      </section>
+
+      <section class="help-section" id="up-next">
+        <h2><span class="tab-icon flame-bg">⏭</span> Up next</h2>
+        <p>Up next is the first episode you haven't watched <em>after the last one you have</em>. So if you skipped an episode earlier, it won't send you back — it keeps you moving forward.</p>
+        <ul>
+          <li>If the next episode hasn't aired yet, you'll see <em>Caught up · S6 E7 airs Dec 21</em>.</li>
+          <li>If there's nothing left, you'll see <strong>All caught up</strong>.</li>
+          <li>Years between seasons don't matter — finish Season 8 and Up next moves to Season 9, whenever it came out.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="refresh">
+        <h2><span class="tab-icon">🔄</span> New episodes</h2>
+        <p>When a new episode or season comes out, Media Logger adds it to the list. It never changes what you've already checked off.</p>
+        <ul>
+          <li><strong>On a show's page</strong> — pull down to refresh.</li>
+          <li><strong>Everything you're watching</strong> — pull down on the Watching tab, or tap its circular arrow.</li>
+          <li><strong>Everything</strong> — Library <strong>•••</strong> or About → <strong>Refresh All Episode Lists</strong>.</li>
+          <li><strong>Automatically</strong> — shows you're watching are checked about twice a day when you open the app.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="watch-again">
+        <h2><span class="tab-icon">🔁</span> Watch It Again</h2>
+        <p>Finished a show and want to start it over? Open it and tap <strong>Watch It Again</strong> (it appears once the show is <em>Finished</em>, and is always in the <strong>•••</strong> menu).</p>
+        <ul>
+          <li>This time through — the first and last dates you watched and how many episodes — is saved under <strong>Past Times Watched</strong> on the show's page.</li>
+          <li>Every episode is un-checked, the status goes back to <em>Watching</em>, and Up next starts at S1 E1.</li>
+          <li>Watched it before you started using Media Logger? <strong>••• → Log an Earlier Time</strong> adds one, with dates if you know them.</li>
+          <li>Swipe a past time left to delete it.</li>
+        </ul>
+        <p>Anything you've watched more than once shows <strong>↻ ×2</strong> (or ×3, ×4…) next to its name. For podcasts the button says <strong>Listen Again</strong>.</p>
+        <div class="tip"><strong>Just want to clear the check marks?</strong> <strong>••• → Mark All Unwatched</strong> does that without saving anything.</div>
+      </section>
+
+      <section class="help-section" id="movies">
+        <h2><span class="tab-icon flame-bg">🎬</span> Movies</h2>
+        <p>Search under <strong>Movies</strong> and pick it. It starts as <em>Want to Watch</em>; if you have already seen it, change Status to <em>Watched</em> and add the date.</p>
+        <div class="tip"><strong>Logged a viewing by mistake?</strong> Swipe left on it under <em>Viewings</em> to delete it, or use <strong>••• → Clear Viewings</strong> to remove them all.</div>
+        <ul>
+          <li>On the movie's page, tap <strong>I Watched It</strong> (then <strong>I Watched It Again</strong>) each time you watch it. It shows <strong>Last watched</strong> and <strong>Times watched</strong>.</li>
+          <li>Seen it many times before — <em>It's a Wonderful Life</em> every Christmas? Turn off <strong>I know the date</strong> and set <strong>How many times</strong> to log them all at once.</li>
+          <li>Swipe a viewing left to delete it.</li>
+          <li>Tap the stars to rate it.</li>
+        </ul>
+        <h3>Movies in a series</h3>
+        <p>If a movie is part of a series — Rocky, Back to the Future, Planet of the Apes — its page shows <strong>Series Order</strong>: every film in order, with <em>This movie</em> and <em>Next</em> marked.</p>
+        <ul>
+          <li>Films already in your log show their status (or a check mark if you've watched them). Tap one to open it.</li>
+          <li>Tap <strong>Add</strong> next to a film to put it on Want to Watch, or the <strong>Add 3 to Want to Watch</strong> button (the number varies) to add every one you don't have.</li>
+          <li>The order comes from Wikipedia. Most series are complete, but a few aren't (the Bourne list stops at <em>The Bourne Legacy</em>).</li>
+        </ul>
+        <div class="tip"><strong>Bought a collection and don't know the order?</strong> Add any one movie from it, open it, and the Series Order shows the rest.</div>
+        <div class="tip"><strong>No poster?</strong> Movie details come from Wikipedia, which doesn't always have one. The movie still logs just fine.</div>
+      </section>
+
+      <section class="help-section" id="podcasts">
+        <h2><span class="tab-icon">🎙</span> Podcasts</h2>
+        <p>Search under <strong>Podcasts</strong>. The whole episode list comes in from the podcast's own feed, grouped by year with the newest first.</p>
+        <ul>
+          <li>Check episodes off the same way as TV episodes.</li>
+          <li>A podcast you haven't started puts the <em>newest</em> episode up next, not the first one from years ago.</li>
+          <li>Refreshing adds new episodes. Older episodes a podcast drops from its feed stay in your log.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="manual">
+        <h2><span class="tab-icon flame-bg">✏️</span> Adding by hand</h2>
+        <p>Can't find it in search? Tap <strong>Add TV Manually</strong> (or Movie, or Podcast) at the bottom of the Add screen and type in the details.</p>
+        <ul>
+          <li>For a TV show, use <strong>••• → Add a Season</strong> to add a season with as many numbered episodes as you need, or <strong>Add an Episode</strong> one at a time.</li>
+          <li>For a podcast, paste its RSS feed address and it can download and refresh its episodes like any other.</li>
+        </ul>
+      </section>
+
+      <section class="help-section" id="archive">
+        <h2><span class="tab-icon">🗄</span> Archive &amp; delete</h2>
+        <p><strong>Archive</strong> hides something from your lists but keeps everything you've checked off — good for a show you finished long ago. Find it again with Library <strong>••• → Show Archived</strong>.</p>
+        <p><strong>Delete</strong> removes it and its history for good.</p>
+      </section>
+
+      <section class="help-section" id="backup">
+        <h2><span class="tab-icon flame-bg">💾</span> Backup &amp; Restore</h2>
+        <p>With iCloud on, your log is already kept safe in your iCloud account. For your own copy, go to <strong>About → Export Backup</strong>. It saves everything — every show, every episode you've checked off with its date, and every movie viewing — in one file named like <code>2026-12-17_1430_MediaLogger_Backup.json</code>. Save it to Files, Dropbox, or email it to yourself.</p>
+        <p><strong>Import Backup</strong> merges a backup into what you have. It never deletes anything — items already in your log are updated, the rest are added.</p>
+      </section>
+
+      <section class="help-section" id="faq">
+        <h2><span class="tab-icon">❓</span> FAQ</h2>
+
+        <details class="faq-item">
+          <summary>Why didn't my show update after I watched it on Fandango (or Angel, or Netflix)?</summary>
+          <div class="faq-body">
+            <p>Media Logger can't see your streaming apps — none of them share what you've watched. Tap the check mark on the Watching tab after each episode, or catch up with <strong>Up to Here</strong>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>A new episode is out but it isn't in the list.</summary>
+          <div class="faq-body">
+            <p>Pull down on the show's page to refresh. If it's still missing, the public TV database may not have it yet — try again in a day.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Up next skipped a special or a TV movie.</summary>
+          <div class="faq-body">
+            <p>Specials don't count toward Up next. They're still in the list, in orange, where they aired — tap the circle to check one off. (Prison Break's <em>The Final Break</em>, for example, sits at the end of Season 4.)</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Up next is pointing at the wrong episode.</summary>
+          <div class="faq-body">
+            <p>It always goes to the episode after the <em>last one</em> you checked off. If you checked one too far by mistake, tap its circle to un-check it.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>I can't find a show I added.</summary>
+          <div class="faq-body">
+            <p>It may be archived — Library <strong>••• → Show Archived</strong>. Or it's not marked <em>Watching</em>, so it's not on the Watching tab; check the Library.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Search didn't find my show or movie.</summary>
+          <div class="faq-body">
+            <p>Try fewer words, or the original title. If it still isn't there, use <strong>Add Manually</strong> — you can add seasons and episodes yourself.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does Media Logger work without internet or iCloud?</summary>
+          <div class="faq-body">
+            <p>Yes. Everything you've added and checked off is stored on your iPhone. You need internet only to search, add, and refresh. Without iCloud you won't get sync — export a backup now and then so you have a copy.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is there an iPad version?</summary>
+          <div class="faq-body">
+            <p>No — Media Logger is made for iPhone. With iCloud on, your log comes along when you move to a new iPhone.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I report a bug or ask for a feature?</summary>
+          <div class="faq-body">
+            <p>Head to the <a href="support.html">Support page</a> and send an email. Include your build number (About tab) and what you expected versus what happened.</p>
+          </div>
+        </details>
+
+        <p style="margin-top:28px;font-size:.85rem">TV information comes from <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVMaze</a> (CC BY-SA), podcast search from the Apple Podcasts directory, and movie information from <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>.</p>
+      </section>
+
+    </div><!-- /help-content -->
+  </div><!-- /help-layout -->
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 Media Logger · Built by Bruce Barclay</span>
+    <ul class="footer-links">
+      <li><a href="help.html">Help</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="https://azbarclay.com/">Other Apps from the Developer</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
