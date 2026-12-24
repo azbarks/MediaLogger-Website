@@ -1,10 +1,10 @@
 # Media Logger Website — Claude Context
 
-Static marketing / support site for the Media Logger iOS app (source: `../media_logger`).
+Static marketing / support site for the Media Logger iOS app (source: `../MediaLogger-iPhone`).
 To be published as GitHub repo **MediaLogger-Website** with GitHub Pages →
 https://azbarks.github.io/MediaLogger-Website — the app's About tab links to the home page and
 `help.html`, so keep that repo name and `help.html` filename.
-Same structure as the BookIt site (`../bookit_website`) — plain HTML + one shared `style.css`,
+Same structure as the BookIt site (`../../BookIt/BookIt-Website`) — plain HTML + one shared `style.css`,
 no build step, no JavaScript.
 
 ## Pages
@@ -19,7 +19,7 @@ no build step, no JavaScript.
   `#00A37A` for check-mark green, cream `#FBF8F0` ground. Bitter + Source Sans 3. Light + dark.
   Token names (`--ember`, `--flame`) kept from the GrillIt/BookIt stylesheet.
 - `images/` — `icon.png` (256), `favicon.png` (64), `apple-touch-icon.png` (180), resized from
-  `../media_logger/MediaLogger/Assets.xcassets/AppIcon.appiconset/AppIcon.png`
+  `../MediaLogger-iPhone/MediaLogger/Assets.xcassets/AppIcon.appiconset/AppIcon.png`
 
 ## Keep accurate
 - **iPhone only.** Don't mention iPad except the FAQ's "no iPad version".
